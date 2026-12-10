@@ -1,0 +1,67 @@
+WHAT "Cinematic Mode Manager.exe" DOES  (v53)
+==========================================================
+Plain-English list of everything this app does on your PC - for transparency. The full source code
+is published next to it (Manager.cs, one file), and it is built with the C# compiler that comes with
+Windows (.NET Framework 4) - no packer, no obfuscation, no installer, no hidden parts.
+
+WHAT IT IS FOR
+  It installs, switches on / off and removes: Cinematic Mode (+ its SourceMod plugin, + MetaMod / SourceMod if missing)
+  in Left 4 Dead 2. Everything is local to your own PC.
+
+WHERE IT LOOKS
+  It finds Left 4 Dead 2 through Steam's own settings (it READS the Steam folder from the Windows
+  registry and Steam's libraryfolders.vdf). It never writes to the registry.
+
+THE ONLY FILES IT CHANGES (all inside your Left 4 Dead 2 folder)
+  left4dead2\addons\*.vpk              the mod files it installs (and only those)
+  left4dead2\addonlist.txt              the game's own on / off list for add-ons
+                                        (puts its own add-ons on / off; switches OFF a Steam Workshop
+                                        copy of the same mod only while this app's copy is installed,
+                                        and switches it back ON when you uninstall here)
+  left4dead2\ems\photomode\             your settings and your own pictures
+  PhotoModeApps_state.txt               a small note of what it installed, so Uninstall removes
+                                        exactly that and nothing else
+  left4dead2\cfg\config.cfg and        ONLY if a key is still bound to Photo Mode (for example the
+  cfg\photomode_keys_backup.cfg          game was closed while Photo Mode was open): when the app opens
+                                        with the game closed, it puts your own bind back on those keys
+                                        (and your mouse turning speed m_yaw / m_pitch if mouse mode left
+                                        it slowed down)
+                                        (from Photo Mode's snapshot of your keys, else the game's
+                                        standard bind). Only those bind lines change; the files as they
+                                        were are kept as cfg\*.before_keyfix.cfg. The app log says
+                                        which keys. The same two files in Steam's own folder
+                                        (Steam\userdata\<your id>\550\remote\cfg - with Steam Cloud
+                                        on, that's the copy the game really uses) are checked too.
+  left4dead2\addons\sourcemod\plugins\pm_cinema.smx   the Cinematic Mode recording plugin
+  left4dead2\addons\sourcemod\, addons\metamod\, metamod.vdf
+                                        MetaMod:Source + SourceMod - ONLY if your game doesn't have them
+                                        yet (the standard, unmodified files). "SourceMod off" renames
+                                        metamod.vdf to metamod.vdf.off; "Remove SourceMod" deletes them
+                                        (asks first).
+
+  Old Photo Mode versions (v47 - v51) used folders listed in left4dead2\gameinfo.txt. Only when you
+  click "Remove old version" (or install), it removes those 3 lines (PhotoMode / CinematicMode /
+  PMWallpaper) and those 3 folders. It touches no other line of gameinfo.txt.
+
+WHAT IT RUNS
+  - Left 4 Dead 2's own tool  bin\vpk.exe  (to pack add-on files), only while you install.
+  - The Start button opens  steam://run/550  (Steam starts the game with -insecure).
+  Nothing else.
+
+WHAT IT NEVER DOES
+  - no admin rights (it asks Windows for none), no background service, no auto-start, no tray icon
+  - no registry writes, no changes outside the Left 4 Dead 2 folder
+  - no data sent anywhere, no telemetry, no update checks
+  - the ONLY internet use is "Add from web" (if this app has it), and only the one picture address
+    you type in, only when you click it.
+
+IF YOUR ANTIVIRUS COMPLAINS
+  Small unsigned tools made by individuals are sometimes flagged by "reputation" checks even when they
+  are clean ("unknown publisher"). This app was scanned with Windows Defender before release (no
+  threats). The SHA-256 checksum of the exe is in "SHA256 checksums.txt" - compare it with
+  Get-FileHash in PowerShell to be sure you have the original file. You can also read the source and
+  build it yourself:  tools\build.ps1  (needs only Windows and Left 4 Dead 2).
+
+UNINSTALL
+  Use the app's Uninstall buttons (they remove exactly what the app installed), then delete the app's
+  folder. The app itself installs nothing into Windows.
