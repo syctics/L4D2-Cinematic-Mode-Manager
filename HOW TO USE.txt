@@ -1,0 +1,62 @@
+CINEMATIC MODE (STANDALONE)  -  HOW TO USE   (v53)
+============================================================
+For Left 4 Dead 2 on your own PC only: single player / a local game you host, with sv_cheats 1.
+NOT for official servers, VAC-secured servers or other people's servers.
+
+OPENING IT
+  Start a map (single player or your own local game), open the console and type  sv_cheats 1
+  Then: Esc > the mod's button in the pause menu (the game's normal pause menu, one new option
+  above Exit to Main Menu), or press F4. F4 again leaves.
+
+THE SCREEN
+  Top:          the tab bar (Q / E change tab)
+  Left window:  the options of the current tab, sorted under headings.
+                [x] / [ ] = on/off,  |||||..... = slider,  > = action.
+                The bottom of the window explains the highlighted line.
+  Right window: OBJECT EXPLORER - everything in the scene in groups (Survivors, Infected,
+                Common infected, Your actors, Lights). On the SPAWN tab it is the SPAWN BROWSER.
+
+DEFAULT KEYS (change any of them on the KEYS tab)
+  Q / E        previous / next tab
+  Tab          switch between the left and right window
+  Up / Down    pick a line          Left / Right or mouse wheel   change it
+  Enter        do it                PgUp / PgDn   change x10 (right window: page)
+  F6           hide / show menu     End   take a photo (screenshot)
+  Insert       freeze / unfreeze the world
+  B            mouse menu mode on / off (a cursor for the menu; B again = fly the camera)
+  Left click   select what you aim at       Right click   grab / drop
+  W A S D      fly the camera,  Space up,  Shift down
+
+MOUSE MENU MODE (B)
+  The view holds still and a cursor appears. Left click does the line under it (ticks boxes, runs
+  actions, raises sliders, clicks tabs). Right click lowers a slider. The wheel scrolls the list
+  under the cursor (over the tab bar: changes tab). Your mouse sensitivity is put back when you
+  press B again or leave.
+
+YOUR SETTINGS
+  Saved in  left4dead2\ems\photomode\  (menu style, window colour, keys, scenes, poses...).
+  Deleting that folder resets everything.
+CINEMATIC MODE (the CINEMA tab)
+  Needs: the Cinematic Mode Manager app (or All In One app) installed it, and the game was started
+  with  -insecure  (the app's Start button does that). -insecure turns VAC off for that session.
+
+  Record your moves:  CINEMA > Record. A countdown, then everything you do (walk, jump, shoot,
+                      look around, switch weapons) is recorded as a "take". Record again to stop.
+  Takes:              pick a take and an actor (a survivor bot or a special infected you spawned);
+                      Play makes that bot really do what you did. Several takes can play together.
+  Playback options:   freeze the rest of the world while playing, bots take no damage, fix drift,
+                      loop, hold still at the end, give the bot your gear.
+  Camera angles:      movie cameras that follow / orbit / track the actors, with zoom and smoothing.
+  Placed cameras:     put up to 9 cameras around the scene and cut between them with keys 1 - 9.
+  Outlines:           Outline actors puts a coloured outline on every actor playing a take.
+                      Camera view: Auto (default) shows outlines in camera shots by riding the
+                      camera yourself (turns less smoothly - a game limit); Camera = smoothest,
+                      no outlines; Own view = always outlines. While the mouse cursor is up the
+                      smooth camera is used.
+  Screen and AI:      hide the game HUD, make the AI ignore you, keep bots where they are.
+
+TROUBLESHOOTING
+  - Nothing happens on F4 / no button in the pause menu: type sv_cheats 1 in the console; make sure
+    the add-on is ticked in the main menu's Add-ons list.
+  - Another mod that changes the pause menu can hide the button - F4 still works.
+  - CINEMA says the plugin is missing: start the game with the app's Start button (-insecure).
