@@ -16,7 +16,7 @@ Record your own moves and let bots act them out, then film the scene with movie 
 
 ## Download
 
-Get **Cinematic Mode Manager v53.zip** from [Releases](../../releases). Unzip it anywhere and keep the `payload` folder next to `Cinematic Mode Manager.exe`.
+Get **Cinematic Mode Manager v54.zip** from [Releases](../../releases). Unzip it anywhere and keep the `payload` folder next to `Cinematic Mode Manager.exe`.
 
 The add-on itself is on the Steam Workshop: [Cinematic Mode (Standalone)](https://steamcommunity.com/sharedfiles/filedetails/?id=3854120139).
 
