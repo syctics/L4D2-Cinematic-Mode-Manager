@@ -1,4 +1,4 @@
-WHAT "Cinematic Mode Manager.exe" DOES  (v54)
+WHAT "Cinematic Mode Manager.exe" DOES  (v55)
 ==========================================================
 Plain-English list of everything this app does on your PC - for transparency. The full source code
 is published next to it (Manager.cs, one file), and it is built with the C# compiler that comes with
